@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.npm-cache/
+*.log
+*.jsonl
+*.ulanziProfile/
+MCP-backups/
+chords/plugin/key-helper
+chords/plugin/system-helper
+chords/plugin/indicator-helper
+*.app/

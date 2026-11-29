@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Управление Vibe Key</title>
+  <style>
+    :root { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #1c1c1e; background: #f2f2f7; font-synthesis: none; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-size: 16px; line-height: 1.55; }
+    a { color: #0066cc; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #007aff; outline-offset: 4px; border-radius: 5px; }
+    .skip { position: absolute; left: 16px; top: -100px; background: white; padding: 10px; z-index: 3; }
+    .skip:focus { top: 12px; }
+    .wrap { width: min(100% - 40px, 960px); margin: 0 auto; }
+    header { background: rgba(255,255,255,.88); border-bottom: 1px solid #e3e3e8; }
+    .header-inner { min-height: 60px; display: flex; gap: 16px; align-items: center; justify-content: space-between; }
+    .brand { color: #1c1c1e; text-decoration: none; font-size: 17px; font-weight: 700; letter-spacing: -.02em; }
+    .header-caption { color: #636366; font-size: 14px; }
+    main { padding-bottom: 68px; }
+    .hero { padding: 58px 0 24px; max-width: 680px; }
+    .eyebrow { color: #007aff; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { font-size: clamp(36px, 6vw, 54px); letter-spacing: -.045em; line-height: 1.08; margin: 9px 0 14px; }
+    .lead { color: #636366; font-size: clamp(17px, 2.5vw, 20px); line-height: 1.45; margin-bottom: 0; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 0 25px; }
+    nav a { display: inline-flex; align-items: center; min-height: 48px; background: #fff; border: 1px solid #e5e5ea; color: #3a3a3c; border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; text-decoration: none; }
+    nav a:hover { background: #e9eff8; }
+    section { padding-top: 38px; scroll-margin-top: 20px; }
+    .section-heading { margin-bottom: 16px; }
+    h2 { font-size: clamp(25px, 4vw, 30px); line-height: 1.2; letter-spacing: -.035em; margin-bottom: 5px; }
+    h3 { font-size: 18px; letter-spacing: -.015em; line-height: 1.3; margin-bottom: 7px; }
+    .subtle { color: #636366; }
+    .section-heading p { margin: 0; color: #636366; }
+    .grid { display: grid; gap: 12px; }
+    .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .card, .group, details { background: #fff; border: 1px solid #e5e5ea; border-radius: 18px; }
+    .card { padding: 20px; min-width: 0; }
+    .card p:last-child, .note p:last-child { margin-bottom: 0; }
+    .mode-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+    .mode-head h3 { margin: 0; }
+    .mode-icon { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; font-size: 19px; font-weight: 700; }
+    .tabs { color: #0964ca; background: #e5f1ff; } .page { color: #ae5100; background: #fff0df; } .adjust { color: #833bb0; background: #f5e9fd; }
+    .key { display: inline-grid; place-items: center; min-width: 27px; min-height: 27px; padding: 1px 7px; border: 1px solid #d5d5dc; border-radius: 7px; background: #f6f6f8; color: #303036; font: 700 13px/1 -apple-system, BlinkMacSystemFont, sans-serif; vertical-align: middle; white-space: nowrap; }
+    .plus { margin: 0 4px; color: #8e8e93; font-weight: 700; }
+    .note { margin-top: 12px; padding: 15px 18px; border-radius: 14px; background: #e9f2ff; color: #284663; }
+    .note.warning { background: #fff1df; color: #704700; }
+    .note.danger { background: #fff0ef; color: #8a2d23; }
+    .note strong { color: inherit; }
+    ol { margin: 0; padding-left: 22px; }
+    li + li { margin-top: 8px; }
+    li::marker { color: #007aff; font-weight: 700; }
+    .group { overflow: hidden; }
+    .row { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 16px; padding: 16px 20px; }
+    .row + .row { border-top: 1px solid #ededf0; }
+    .row-label { font-weight: 700; }
+    .row p { margin: 0; }
+    .row strong { font-weight: 650; }
+    details { margin-top: 12px; padding: 0 18px; }
+    summary { cursor: pointer; padding: 16px 0; font-weight: 650; }
+    details p { color: #636366; margin-bottom: 16px; }
+    details .group { margin: 0 0 16px; border-radius: 12px; }
+    .shortcuts .row { grid-template-columns: 135px 1fr 1fr; font-size: 14px; padding: 12px 14px; }
+    .shortcuts .row:first-child { background: #f8f8fa; font-weight: 700; }
+    .help details + details { margin-top: 8px; }
+    footer { border-top: 1px solid #e5e5ea; padding: 22px 0 30px; color: #8e8e93; font-size: 13px; }
+    @media (max-width: 700px) {
+      .wrap { width: min(100% - 32px, 960px); }
+      .hero { padding-top: 40px; }
+      .three, .two { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      section { padding-top: 32px; }
+      .row { grid-template-columns: 1fr; gap: 6px; padding: 15px 18px; }
+      .shortcuts .row { grid-template-columns: 1fr; gap: 3px; }
+      .shortcuts .row:first-child { display: none; }
+      .shortcuts .row span[data-browser]::before { content: attr(data-browser) ': '; color: #636366; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">К инструкции</a>
+<header><div class="wrap header-inner"><a class="brand" href="#top">Vibe Key</a><span class="header-caption">Инструкция по управлению</span></div></header>
+<main id="main" class="wrap">
+  <div class="hero" id="top"><div class="eyebrow">Пульт · macOS</div><h1>Управление Vibe Key</h1><p class="lead">Вкладки, страницы и элементы сайтов в Chrome и Safari.</p></div>
+  <nav aria-label="Разделы"><a href="#start">Начало</a><a href="#modes">Режимы</a><a href="#controls">Кнопки</a><a href="#examples">Слайдеры и списки</a><a href="#other">Другие профили</a><a href="#help">Помощь</a></nav>
+
+  <section id="start">
+    <div class="section-heading"><h2>С чего начать</h2></div>
+    <div class="card"><ol>
+      <li>Подключи пульт и запусти Ulanzi Studio.</li>
+      <li>Открой Chrome или Safari. Профиль переключится по активному приложению.</li>
+      <li>Вначале выбран режим вкладок. Нажми <span class="key">1</span><span class="plus">+</span><span class="key">2</span> одновременно, чтобы перейти к странице. Повтори, чтобы вернуться к вкладкам.</li>
+    </ol></div>
+    <div class="note">Маленький значок показывает режим. Профили не накладываются друг на друга.</div>
+  </section>
+
+  <section id="modes">
+    <div class="section-heading"><h2>Режимы регулятора</h2><p>Значок на экране подскажет, что выбрано.</p></div>
+    <div class="grid three">
+      <article class="card"><div class="mode-head"><span class="mode-icon tabs" aria-hidden="true">▣</span><h3>Вкладки</h3></div><p>Поворот переключает вкладки. Нажатие регулятора не назначено.</p></article>
+      <article class="card"><div class="mode-head"><span class="mode-icon page" aria-hidden="true">▤</span><h3>Страница</h3></div><p>Поворот выбирает элементы, нажатие отправляет Enter.</p></article>
+      <article class="card"><div class="mode-head"><span class="mode-icon adjust" aria-hidden="true">◉</span><h3>Регулировка</h3></div><p>Меняет выбранный слайдер или пункт поддерживаемого списка.</p></article>
+    </div>
+    <p class="subtle" style="margin: 12px 0 0">В режиме страницы короткое нажатие 1 включает и выключает регулировку. При смене профиля или переходе между вкладками и страницей регулировка выключается.</p>
+  </section>
+
+  <section id="controls">
+    <div class="section-heading"><h2>Кнопки браузера</h2><p>Работают, когда активно окно Chrome или Safari.</p></div>
+    <div class="group">
+      <div class="row"><div class="row-label"><span class="key">1</span><span class="plus">+</span><span class="key">2</span></div><p><strong>Вкладки / страница.</strong> Нажми одновременно.</p></div>
+      <div class="row"><div class="row-label"><span class="key">1</span></div><p><strong>Регулировка.</strong> В режиме страницы включает или выключает управление слайдером или списком. В режиме вкладок ничего не делает.</p></div>
+      <div class="row"><div class="row-label"><span class="key">2</span></div><p><strong>Play / Pause.</strong> Управляет доступным проигрывателем текущей страницы, если он определён однозначно.</p></div>
+      <div class="row"><div class="row-label"><span class="key">3</span></div><p><strong>Назад.</strong> Предыдущая страница в текущей вкладке. Это не Escape.</p></div>
+      <div class="row"><div class="row-label">Повернуть</div><p><strong>Выбрать.</strong> Переключает вкладки, элементы страницы или значение - в зависимости от режима.</p></div>
+      <div class="row"><div class="row-label">Нажать регулятор</div><p><strong>Подтвердить.</strong> В режиме страницы отправляет Enter. В режиме вкладок не назначено.</p></div>
+      <div class="row"><div class="row-label"><span class="key">2</span><span class="plus">+</span><span class="key">3</span></div><p><strong>Сменить приложение.</strong> Нажми одновременно, поверни регулятор и нажми его для выбора. Для точного выбора регулятор реагирует чуть медленнее; кнопка 3 отменяет выбор.</p></div>
+    </div>
+    <details><summary>Какие клавиши передаёт пульт</summary><p>Назначать их отдельно не нужно. Они помогут проверить управление с клавиатуры.</p>
+      <div class="group shortcuts">
+        <div class="row"><span>Действие</span><span>Chrome</span><span>Safari</span></div>
+        <div class="row"><strong>Вкладки</strong><span data-browser="Chrome">Cmd + Option + ← / →</span><span data-browser="Safari">Ctrl + Shift + Tab / Ctrl + Tab</span></div>
+        <div class="row"><strong>Элементы</strong><span data-browser="Chrome">Shift + Tab / Tab</span><span data-browser="Safari">Option + Shift + Tab / Option + Tab</span></div>
+        <div class="row"><strong>Выбрать</strong><span data-browser="Chrome">Enter</span><span data-browser="Safari">Enter</span></div>
+        <div class="row"><strong>Назад</strong><span data-browser="Chrome">Cmd + ←</span><span data-browser="Safari">Cmd + [</span></div>
+        <div class="row"><strong>Слайдер / список</strong><span data-browser="Chrome">← / → или ↑ / ↓</span><span data-browser="Safari">← / → или ↑ / ↓</span></div>
+      </div><p>В Safari поведение Tab зависит от настроек навигации; Cmd + [ может зависеть от раскладки.</p>
+    </details>
+  </section>
+
+  <section id="examples">
+    <div class="section-heading"><h2>Слайдеры и списки</h2><p>Сначала выбери элемент, затем включи регулировку.</p></div>
+    <div class="grid two">
+      <article class="card"><h3>Громкость</h3><ol>
+        <li>Проверь оранжевый значок страницы. Если выбран режим вкладок, нажми 1 + 2.</li>
+        <li>Поворотом найди слайдер громкости.</li>
+        <li>Нажми 1 и поверни регулятор: влево тише, вправо громче.</li>
+        <li>Снова нажми 1, чтобы вернуться к навигации.</li>
+      </ol></article>
+      <article class="card"><h3>Выпадающий список</h3><ol>
+        <li>В режиме страницы найди список и нажми регулятор, чтобы открыть его.</li>
+        <li>Нажми 1 и выбери пункт поворотом регулятора.</li>
+        <li>Нажми регулятор для подтверждения и снова нажми 1 для выхода из регулировки.</li>
+      </ol></article>
+    </div>
+    <div class="note warning"><strong>Зависит от сайта.</strong> Элемент должен поддерживать клавиатуру и универсальный доступ. Системные меню и нестандартные элементы могут не работать - используй мышь или клавиатуру. Кнопка 3 возвращает назад, а не закрывает список.</div>
+  </section>
+
+  <section id="other">
+    <div class="section-heading"><h2>Другие профили</h2></div>
+    <div class="grid two">
+      <article class="card"><h3>Общий профиль</h3><p>В приложениях без отдельного профиля поворот влево прокручивает активное окно вверх, поворот вправо - вниз, если в окне есть что прокручивать. <span class="key">2</span><span class="plus">+</span><span class="key">3</span> открывает переключатель приложений. В нём поворот выбирает приложение, а нажатие регулятора подтверждает выбор.</p></article>
+      <article class="card"><h3>Яндекс Музыка</h3><p>Поворот регулятора - громкость Mac. <span class="key">1</span> - предыдущий трек (сразу при нажатии), <span class="key">2</span> - воспроизведение или пауза, <span class="key">3</span> - следующий трек. <span class="key">2</span><span class="plus">+</span><span class="key">3</span> - сменить приложение.</p><p>Кнопки передают системные медиаклавиши: при нескольких плеерах macOS может выбрать другой. Запуск «Моей волны» удержанием 2 пока недоступен.</p></article>
+      <article class="card"><h3>Codex</h3><p><span class="key">1</span> - начать или завершить диктовку. <span class="key">2</span> - отправить текст или завершить запись с отправкой. <span class="key">3</span> - отменить запись. Если запись завершена, кнопка очищает черновик в выбранном поле. <span class="key">1</span><span class="plus">+</span><span class="key">2</span> - передать уточнение в уже работающий чат. Жест работает и во время диктовки, запущенной кнопкой 1. <span class="key">2</span><span class="plus">+</span><span class="key">3</span> - сменить приложение.</p></article>
+      <article class="card"><h3>Telegram</h3><p><span class="key">1</span><span class="plus">+</span><span class="key">2</span> - переключить режим: чаты или сообщения. В режиме чатов поворот открывает соседний чат, в режиме сообщений прокручивает переписку.</p><p><span class="key">1</span> начинает или завершает диктовку. <span class="key">2</span> отправляет готовый текст. <span class="key">3</span> отменяет запись или очищает готовый текст. Нажатие регулятора также отправляет готовое сообщение.</p><p>До появления расшифровки оставь открытыми нужный чат и поле ввода: Codex вставляет текст в активное поле.</p></article>
+      <article class="card"><h3>Mattermost</h3><p><span class="key">1</span><span class="plus">+</span><span class="key">2</span> переключает два режима: чаты и сообщения. Поворачивай регулятор, чтобы перейти к соседнему чату или сообщению. Треды открываются и просматриваются мышью.</p><p><span class="key">2</span><span class="plus">+</span><span class="key">3</span> - сменить приложение. Одиночные нажатия кнопок и нажатие регулятора в Mattermost не выполняют действий.</p></article>
+    </div>
+    <div class="note"><strong>Чаты Codex.</strong> Нажми регулятор, чтобы открыть список, и поверни для выбора: при перемещении раздаётся щелчок. Под «Новой задачей» находятся пять недавно изменённых чатов. Выбери «Показать ещё» и нажми регулятор, чтобы раскрыть следующие пять. Ниже находятся проекты. Нажатие на проект сворачивает или раскрывает его, на чат - открывает. «Новая задача» создаёт задачу без проекта; 3 закрывает список. В обычном режиме поворот прокручивает чат.</div>
+    <div class="note"><strong>Диктовка Codex.</strong> Кнопка 1 сверяется с открытым окном: начинает запись или останавливает её с распознаванием и вставкой текста. После отправки мышью снова нажми 1 для новой записи. Если Codex ещё запускает запись или распознаёт речь, дождись завершения; значок микрофона macOS может относиться к другому приложению. Кнопка 3 отменяет видимую запись в исходном окне Codex. Если открыто другое окно, вернись в то, где началась диктовка.</div>
+    <div class="note"><strong>Как уточнить задачу голосом.</strong> Пока Codex отвечает, коротко нажми 1, продиктуй уточнение и одновременно нажми 1 и 2. Пульт остановит запись, дождётся расшифровки в исходном чате и вызовет команду «Скорректировать». Оставь исходный чат открытым до завершения корректировки. Если Codex уже закончил ответ, расшифровка останется в черновике. Если пульт потерял исходное окно до остановки записи, вернись туда и проверь микрофон. Для готового текста сразу нажимай 1+2. Сквозной сценарий с живой речью ещё требует проверки на пульте.</div>
+    <div class="note warning"><strong>Очередь Codex.</strong> При пустом поле отправка из очереди кнопкой 2 пока не подтверждена: раньше она не работала. Кнопка 3 не удаляет сообщения из очереди.</div>
+    <div class="note danger"><strong>Долгие нажатия в Codex.</strong> Около 2 секунд: 1 - голосовой режим, 3 - принудительно закрыть активное приложение. Удержание регулятора около 3 секунд включает навигацию. При закрытии приложения несохранённые данные могут потеряться.</div>
+  </section>
+
+  <section id="help" class="help">
+    <div class="section-heading"><h2>Если что-то не работает</h2></div>
+    <details><summary>Значок пульта в строке меню</summary><p>Цифры рядом с пультом показывают последний полученный заряд сверху вниз. Точка зелёная при заряде выше 20%, жёлтая от 11% до 20%, красная при 10% и ниже, серая, если заряд неизвестен. Перечёркнутый пульт означает отключение; полные данные о заряде и подключении видны в меню значка.</p></details>
+    <details><summary>Не выбираются элементы страницы</summary><p>Проверь режим страницы. Верни фокус на сайт мышью; элемент должен поддерживать клавиатурную навигацию.</p></details>
+    <details><summary>Не меняется слайдер или список</summary><p>Сначала выбери элемент, затем нажми 1. Если меню системное или элемент не распознаётся, воспользуйся мышью или клавиатурой.</p></details>
+    <details><summary>Не работает Play / Pause</summary><p>Пульт должен однозначно найти доступный проигрыватель на текущей странице. Некоторые сайты этого не позволяют.</p></details>
+    <details><summary>Не работают действия в приложениях</summary><p>В macOS открой «Конфиденциальность и безопасность» - «Универсальный доступ». Проверь разрешение для приложения или помощника, управляющего пультом.</p></details>
+    <details><summary>Пульт не реагирует</summary><p>Проверь подключение и работу Ulanzi Studio, затем активируй браузер. Если появилось сообщение об удерживаемой клавише-модификаторе, отпусти её и повтори.</p></details>
+    <p class="subtle" style="margin: 16px 0 0">Safari пока требует отдельной проверки на пульте. Работа элементов зависит от сайта.</p>
+  </section>
+</main>
+<footer><div class="wrap">Vibe Key · Инструкция по профилям и кнопкам</div></footer>
+</body>
+</html>

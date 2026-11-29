@@ -1,0 +1,1 @@
+{"name":"ulanzi-chords-engine","private":true,"type":"module","scripts":{"test":"node --test *.test.js"}}

@@ -1,0 +1,51 @@
+{
+  "Author": "Local",
+  "Name": "Сочетания кнопок",
+  "Description": "Одновременное нажатие двух кнопок Vibe Key с сохранением одиночных действий.",
+  "Icon": "icon.svg",
+  "Version": "0.1.0",
+  "CodePath": "main.js",
+  "Type": "JavaScript",
+  "UUID": "com.ulanzi.ulanzistudio.chords",
+  "Actions": [
+    {
+      "Name": "Кнопка сочетания",
+      "Icon": "icon.svg",
+      "PropertyInspectorPath": "ui/inspector.html",
+      "States": [{"Image": "icon.svg"}],
+      "Tooltip": "Обрабатывает отдельное нажатие и сочетания с другими кнопками.",
+      "UUID": "com.ulanzi.ulanzistudio.chords.key",
+      "Controllers": ["Keypad"],
+      "Devices": ["AU05"],
+      "SupportedInMultiActions": false,
+      "SupportedInKeyLogicActions": false,
+      "SupportedInPopKeyActions": false
+    },
+    {
+      "Name": "Управление: кнопка",
+      "Icon": "icon.svg",
+      "PropertyInspectorPath": "ui/control.html",
+      "States": [{"Image": "icon.svg"}],
+      "Tooltip": "Кнопка Vibe Key с коротким и долгим нажатием и сочетанием 2 + 3.",
+      "UUID": "com.ulanzi.ulanzistudio.chords.controlkey",
+      "Controllers": ["Keypad"],
+      "Devices": ["AU05"],
+      "SupportedInMultiActions": false,
+      "SupportedInKeyLogicActions": false
+    },
+    {
+      "Name": "Управление: регулятор",
+      "Icon": "icon.svg",
+      "PropertyInspectorPath": "ui/control.html",
+      "States": [{"Image": "icon.svg"}],
+      "Tooltip": "Переключение режимов, прокрутка и выбор.",
+      "UUID": "com.ulanzi.ulanzistudio.chords.controldial",
+      "Controllers": ["Encoder"],
+      "Encoder": {"layout": "ui/control-encoder.json"},
+      "Devices": ["AU05"],
+      "SupportedInMultiActions": false
+    }
+  ],
+  "OS": [{"Platform": "mac", "MinimumVersion": "12"}],
+  "Software": {"MinVersion": "3.4.8"}
+}

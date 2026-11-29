@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сочетания кнопок</title>
+  <style>
+    :root{color-scheme:dark;font:13px -apple-system,BlinkMacSystemFont,sans-serif;color:#f1f3f4;background:#1e1f22}
+    body{margin:0;padding:18px;max-width:520px}h1{font-size:17px;margin:0 0 5px}p{color:#b4b8be;line-height:1.45;margin:0}
+    .card{margin-top:14px;background:#2b2e34;border:1px solid #454a52;border-radius:10px;padding:14px}
+    .label{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#aeb4bb;margin-bottom:7px}
+    .value{font-size:14px;font-weight:600}.pairs{display:grid;gap:8px;margin-top:8px}
+    .pair{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.key{padding:4px 8px;background:#3c4148;border-radius:6px;color:#f5f7f7}
+    .plus,.arrow{color:#00d9c8;font-weight:600}.result{color:#e4e8e9}.empty{color:#aeb4bb}
+    .hint{margin-top:14px;font-size:12px}code{font:inherit;color:#d1f9f4}
+  </style>
+  <script src="sdk/constants.js"></script><script src="sdk/eventEmitter.js"></script>
+  <script src="sdk/timers.js"></script><script src="sdk/utils.js"></script><script src="sdk/ulanziApi.js"></script>
+</head>
+<body>
+  <h1>Сочетания кнопок</h1>
+  <p>Коротко нажмите две кнопки вместе. У одиночного действия и удержания есть небольшая задержка, чтобы распознать пару.</p>
+  <section class="card"><div class="label">Эта кнопка</div><div class="value" id="single">Загрузка...</div></section>
+  <section class="card"><div class="label">Сочетания профиля</div><div class="pairs" id="pairs"></div></section>
+  <p class="hint">Чтобы изменить назначение, попросите Codex и укажите программу или все программы.</p>
+  <script>
+    const labels = {'0_0':'Микрофон','0_1':'Подтвердить','0_2':'Отмена'};
+    function render(params) {
+      if (!params || typeof params !== 'object') return;
+      const single = params.Single || 'Не назначено';
+      document.querySelector('#single').textContent = `${labels[params.Position] || 'Кнопка'}: ${single}`;
+      const target = document.querySelector('#pairs'); target.replaceChildren();
+      const pairs = Array.isArray(params.Pairs) ? params.Pairs : [];
+      if (!pairs.length) { const e=document.createElement('span');e.className='empty';e.textContent='Пока нет сочетаний';target.append(e);return; }
+      for (const pair of pairs) {
+        if (!Array.isArray(pair.keys) || pair.keys.length !== 2) continue;
+        const row=document.createElement('div');row.className='pair';
+        const append=(text,cls)=>{const e=document.createElement('span');e.className=cls;e.textContent=text;row.append(e);};
+        append(labels[pair.keys[0]] || pair.keys[0], 'key');append('+','plus');append(labels[pair.keys[1]] || pair.keys[1], 'key');
+        append('→','arrow');append(pair.action?.label || pair.action?.value || 'Действие','result');target.append(row);
+      }
+    }
+    $UD.onAdd(message => render(message.param));
+    $UD.onParamFromApp(message => render(message.param));
+    $UD.connect('com.ulanzi.ulanzistudio.chords.key');
+  </script>
+</body>
+</html>
